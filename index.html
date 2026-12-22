@@ -485,6 +485,29 @@ body:has(#timing:popover-open) #timingButton{color:var(--accent);background:#fff
 #share{color:var(--accent);background:color-mix(in srgb,var(--accent) 10%,transparent);border-color:color-mix(in srgb,var(--accent) 40%,transparent);padding:0 14px}
 #share:hover{background:color-mix(in srgb,var(--accent) 22%,transparent)}
 #share svg,#exitShared svg{width:18px}
+#language{margin-left:-12px}
+#language span{width:23px;height:23px;background:currentColor;mask:url(data:image/png;base64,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) center/contain no-repeat}
+#language:hover,header:has(#languages:popover-open) #language{color:var(--accent);background:color-mix(in srgb,var(--accent) 12%,transparent)}
+#languages{position:fixed;inset:calc(var(--bar) - 6px) var(--edge) auto auto;margin:0;padding:6px;width:220px;border-radius:14px;border:1px solid var(--line);background:#0f1e30;color:inherit;box-shadow:0 12px 32px #03101f42}
+[data-mode=product] #languages{background:white}
+#languages button{width:100%;justify-content:flex-start;gap:12px;padding:0 12px;font-size:15px}
+#languages b{width:40px;font-size:12px;letter-spacing:.04em;text-align:left;color:var(--sub)}
+#languages svg{margin-left:auto;visibility:hidden;width:17px}
+#languages [aria-pressed=true]{background:color-mix(in srgb,var(--accent) 13%,transparent);color:var(--accent)}
+#languages [aria-pressed=true] b{color:inherit}
+#languages [aria-pressed=true] svg{visibility:visible}
+@media(max-width:1350px){header{gap:10px}nav{gap:5px}#language{margin-left:-6px}}
+@media(min-width:1201px) and (max-width:1350px){.brand{margin-right:0}}
+@media(max-width:1200px){.model{display:none}}
+@media(min-width:821px) and (max-width:1100px){
+ header .status{display:none}
+ header #exitShared[hidden]+#share{margin-left:auto}
+ nav button{font-size:14px;gap:5px;padding-inline:7px}
+}
+@media(max-width:820px){#languages{top:54px}#language{margin-left:0}}
+@media(max-width:460px){header .status{display:none}header #exitShared[hidden]+#share{margin-left:auto}}
+@media(max-width:355px){header .brand{width:108px}header{padding-inline:10px}}
+@media(max-height:580px){#languages{top:51px}}
 header:has(#exitShared:not([hidden])) .status{display:none}
 #exitShared{margin-left:auto}
 #shareDialog{width:min(438px,94vw);max-width:none;border:1px solid #395269;border-radius:18px;background:#101f30;padding:20px 24px;color:white;box-shadow:0 22px 90px #020e1b80;font-size:15px;--accent:#ffbc55;--sub:#c6d5e4}
@@ -551,6 +574,12 @@ lucide.createIcons({icons});\``);if(typeof document>"u")throw new Error("`create
   <button id="exitShared" hidden title="Trở về kho của tôi" aria-label="Trở về kho của tôi"><i data-lucide="arrow-left"></i><span>Kho của tôi</span></button>
   <button id="share" aria-label="Chia sẻ mô phỏng" title="Chia sẻ mô phỏng" aria-haspopup="dialog"><i data-lucide="share-2"></i><span>Chia sẻ</span></button>
   <button id="full" title="Toàn màn hình" aria-label="Toàn màn hình"><i data-lucide="maximize"></i></button>
+  <button id="language" title="Ngôn ngữ" aria-label="Ngôn ngữ" popovertarget="languages"><span aria-hidden="true"></span></button>
+  <div id="languages" popover role="group" aria-label="Ngôn ngữ">
+    <button data-lang="vi" lang="vi"><b>VIE</b>Tiếng Việt<i data-lucide="check"></i></button>
+    <button data-lang="en" lang="en"><b>ENG</b>English<i data-lucide="check"></i></button>
+    <button data-lang="zh-Hant" lang="zh-Hant"><b>繁中</b>繁體中文<i data-lucide="check"></i></button>
+  </div>
 </header>
 <div class="running">
   <div id="driveBar" class="panel">
@@ -753,7 +782,260 @@ lucide.createIcons({icons});\``);if(typeof document>"u")throw new Error("`create
 <div id="hint" role="status" hidden></div>
 <div id="loading" role="status"><b>FINEPRO &nbsp; / &nbsp; YS-AIS01</b><span>Đang dựng mô hình 3D…</span></div>
 <script>
-  const showError=()=>document.querySelector('#loading span').textContent='Không mở được mô hình 3D. Hãy dùng Chrome hoặc Edge có bật WebGL 2.'
+  // The original Vietnamese labels double as keys. Only bind the initial markup,
+// never route names, user input or the changing contents of the 3D scene.
+const messages = new Map(`FINEPRO • YS-AIS01 | Mô phỏng AGV~FINEPRO • YS-AIS01 | AGV Simulator~FINEPRO • YS-AIS01 | AGV 模擬器
+Ngôn ngữ~Language~語言
+Mô hình 3D. Kéo để xoay, cuộn để thu phóng, hoặc dùng phím mũi tên và cộng trừ.~3D model. Drag to rotate, scroll to zoom, or use the arrow and plus/minus keys.~3D 模型。拖曳以旋轉，滾動滑鼠滾輪以縮放，也可使用方向鍵和加減鍵。
+Chế độ xem~View mode~檢視模式
+Nhà kho~Warehouse~倉庫
+Cảm biến~Sensors~感測器
+Cấu tạo xe~AGV details~車體結構
+Mô phỏng~Simulation~模擬
+Trở về kho của tôi~Return to my warehouse~返回我的倉庫
+Kho của tôi~My warehouse~我的倉庫
+Chia sẻ mô phỏng~Share simulation~分享模擬
+Chia sẻ~Share~分享
+Toàn màn hình~Full screen~全螢幕
+Thoát toàn màn hình~Exit full screen~退出全螢幕
+Nhiệm vụ~Mission~任務
+Lái tay~Manual~手動駕駛
+Vẽ tuyến~Draw route~繪製路線
+Bố trí kho~Layout~倉庫配置
+Kéo để lái xe, thả để dừng~Drag to drive, release to stop~拖曳以駕駛，放開即停止
+Giữ để lái · Thả để dừng~Hold to drive · Release to stop~按住行駛 · 放開停止
+Vận tốc lái tối đa~Maximum manual speed~手動駕駛最高速度
+Kho hàng~Warehouse~倉庫
+Tuyến B~Route B~路線 B
+Sẵn sàng~Ready~就緒
+Mở rộng bản đồ~Expand map~展開地圖
+Thu gọn bản đồ~Collapse map~收合地圖
+Bản đồ tuyến~Route map~路線圖
+Lớp cảm biến~Sensor layers~感測器圖層
+360° · 720 tia · 12 m~360° · 720 rays · 12 m~360° · 720 道光束 · 12 m
+Quét LiDAR~LiDAR scan~LiDAR 掃描
+Biên dạng xe~AGV outline~車體輪廓
+Tuyến đường~Route~行駛路線
+Vận tốc~Speed~速度
+Đã đi~Distance~行駛距離
+Vòng~Lap~圈次
+Hướng~Heading~航向
+Bắt đầu lại ở P4 với pallet chắn đường~Restart at P4 with a pallet blocking the route~從 P4 重新出發，並在路線上放置棧板
+Thử vật cản~Test obstacle~障礙物測試
+Góc nhìn~Camera view~攝影機視角
+Bám theo xe~Follow AGV~跟隨車輛
+Xoay tự do~Free orbit~自由旋轉
+Từ trên cao~Top view~俯視
+Toàn kho~Overview~倉庫全景
+Chờ~Wait~等待
+Né vật cản~Detour~繞行避障
+Di chuyển~Move~移動
+Dọn vật cản~Clear obstacle~移除障礙物
+Tạm dừng~Pause~暫停
+Phát mô phỏng~Play simulation~播放模擬
+Về đầu tuyến~Reset to start~返回起點
+Thời gian mô phỏng~Simulation time~模擬時間
+Tốc độ xe~AGV speed~車速
+Tốc độ xe khi chạy nhiệm vụ~Mission speed~任務行駛速度
+Thời gian tăng và giảm tốc~Acceleration and deceleration times~加減速時間
+Tăng / giảm tốc~Accel / decel~加速 / 減速
+Tua~Rate~倍速
+Tốc độ phát~Playback speed~播放速度
+Tăng và giảm tốc~Acceleration and braking~加速與減速
+Đóng~Close~關閉
+Vận tốc đặt~Target speed~設定速度
+Quãng đường hãm~Braking distance~煞車距離
+Tăng tốc~Acceleration~加速
+Giảm tốc~Deceleration~減速
+Xe giảm tốc trước cua, dừng để xoay tại P hoặc chờ tại T. Đoạn ngắn có thể chưa đạt vận tốc đặt.~The AGV slows before curves, stops to turn at P and waits at T. Short segments may end before it reaches the target speed.~車輛在彎道前減速，於 P 點停車轉向，或在 T 站等候。路段過短時可能無法達到設定速度。
+Khôi phục mặc định~Restore defaults~還原預設值
+Mô hình CAD / 17.11.2026~CAD model / 17.11.2026~CAD 模型 / 2026.11.17
+AGV bốn bánh~Four-wheel AGV~四輪 AGV
+YS-AIS01 · Skid-steer 4WD~YS-AIS01 · Skid-steer 4WD~YS-AIS01 · 四輪驅動滑移轉向
+Thông số mô hình~Model specifications~模型規格
+Dài~Length~長度
+Rộng~Width~寬度
+Đường kính bánh~Wheel diameter~車輪直徑
+Khoảng cách hai trục~Wheelbase~軸距
+LiDAR 2D~2D LiDAR~2D LiDAR
+Lớp hiển thị~Display layers~顯示圖層
+Nhãn linh kiện~Part labels~零件標籤
+Lưới tọa độ~Grid~座標網格
+Chạy mô phỏng~Run simulation~開始模擬
+Về lái tay~Back to manual~返回手動駕駛
+Xem vật cản~View obstacle~查看障礙物
+Phóng to~Zoom in~放大
+Thu nhỏ~Zoom out~縮小
+Đặt lại góc nhìn~Reset view~重設視角
+Trả lại 5 kệ ban đầu~Restore the five original racks~還原原有的五座貨架
+Kho mẫu~Sample layout~範例倉庫
+Xóa tất cả kệ và vật phẩm~Remove all racks and items~移除所有貨架與物品
+Kho trống~Empty layout~清空倉庫
+Hủy thay đổi~Discard changes~放棄變更
+Hộp~Box~紙箱
+Hộp hàng~Box~紙箱
+Kệ ngắn~Short rack~短貨架
+Kệ dài~Long rack~長貨架
+Pallet~Pallet~棧板
+Hoàn tác~Undo~復原
+Chạm để đặt vật phẩm. Kéo để di chuyển.~Tap to place an item. Drag to move it.~點選放置物品，拖曳即可移動。
+Chạm để chọn hoặc đặt · Kéo để di chuyển~Tap to select or place · Drag to move~點選以選取或放置 · 拖曳以移動
+1 ô = 1 m~1 cell = 1 m~每格 1 m
+Xoay 90°~Rotate 90°~旋轉 90°
+Xóa~Delete~刪除
+Chọn loại vật phẩm rồi chạm vào bản đồ để đặt.~Choose an item type, then tap the map to place it.~選擇物品類型，再點選地圖放置物品。
+Chọn một kệ trên bản đồ để kéo, xoay hoặc xóa. Bố cục được lưu trên trình duyệt khi bạn nhấn Áp dụng.~Select a rack on the map to move, rotate or delete it. Select Apply to save the layout in this browser.~在地圖上選取貨架，即可拖曳、旋轉或刪除。按下「套用」會將配置儲存至此瀏覽器。
+Hủy~Cancel~取消
+Áp dụng~Apply~套用
+Tuyến đã lưu~Saved routes~已儲存的路線
+Vẽ tuyến mới từ vị trí xe~Draw a new route from the AGV position~從車輛目前位置繪製新路線
+Mới~New~新增
+Đóng trình vẽ~Close route editor~關閉路線編輯器
+P · Điểm~P · Point~P · 路點
+Pa · Tự bo~Pa · Auto curve~Pa · 自動圓弧
+T · Trạm~T · Station~T · 站點
+Xóa hết điểm~Clear all points~清除所有路點
+Bản đồ kho. Chạm để thêm điểm, kéo để di chuyển.~Warehouse map. Tap to add a point, drag to move it.~倉庫地圖。點選以新增路點，拖曳以移動。
+Chạm để thêm · Kéo để di chuyển~Tap to add · Drag to move~點選以新增 · 拖曳以移動
+Tên tuyến~Route name~路線名稱
+Xóa tuyến đã lưu~Delete saved route~刪除已儲存的路線
+Khép kín~Loop~封閉路線
+Số vòng~Laps~圈數
+Thêm vị trí xe vào đầu tuyến~Start the route at the AGV position~將車輛目前位置設為起點
+Từ xe~From AGV~從車輛出發
+Loại điểm~Point type~路點類型
+Xóa điểm~Delete point~刪除路點
+Dừng (s)~Dwell (s)~停留 (秒)
+Hướng (°)~Heading (°)~航向 (°)
+Giữ nguyên~Keep current~維持原方向
+Bán kính bo (cm) · 0 để xoay tại chỗ~Turn radius (cm) · 0 to pivot in place~轉彎半徑 (cm) · 設為 0 可原地旋轉
+Xe xuất phát tại điểm đầu. Hướng 0° sang phải, 90° lên trên.~The AGV starts at the first point. 0° faces right and 90° faces up.~車輛從第一個路點出發。0° 向右，90° 向上。
+Lưu tuyến~Save route~儲存路線
+Chạy ngay~Run now~立即執行
+Người nhận mở đúng bố cục kho, tuyến và thông số chạy. Xe sẽ chờ ở đầu tuyến cho đến khi họ nhấn Phát.~Recipients see the same layout, route and driving settings. The AGV waits at the start until they press Play.~收件者會看到相同的倉庫配置、路線與行駛設定。車輛會在起點等候，直到對方按下「播放」。
+Liên kết GitHub Pages~GitHub Pages link~GitHub Pages 連結
+Sao chép liên kết~Copy link~複製連結
+Đang dựng mô hình 3D…~Loading 3D model…~正在載入 3D 模型…
+Không mở được mô hình 3D. Hãy dùng Chrome hoặc Edge có bật WebGL 2.~Cannot load the 3D model. Use Chrome or Edge with WebGL 2 enabled.~無法載入 3D 模型。請使用已啟用 WebGL 2 的 Chrome 或 Edge。
+Vỏ xe~Body~車殼
+Bánh xe~Wheel~車輪
+Xoay tại {0}~Turning at {0}~在 {0} 轉向
+Dừng tại {0}~Stopped at {0}~停靠於 {0}
+Đang đến {0}~Heading to {0}~前往 {0}
+Đã chặn xe~Blocked~行駛受阻
+Đang tiến~Forward~前進中
+Đang lùi~Reversing~倒車中
+Đang xoay~Turning~轉向中
+Hoàn thành~Complete~已完成
+Đang chờ~Waiting~等待中
+Gặp vật cản~Path blocked~遇到障礙物
+Đang đi vòng~Detouring~繞行中
+Đã tạm dừng~Paused~已暫停
+Có vật cản · Đổi hướng~Obstacle detected · Change direction~偵測到障礙物 · 請改變方向
+Đã chạy đủ {0} vòng~Laps completed · {0}~已完成 {0} 圈
+Chờ {0} giây~Waiting · {0} s~等候 {0} 秒
+Trạm đích {0}~Station {0}~目標站點 {0}
+Đích {0}~Destination {0}~終點 {0}
+Bo cua~Cornering~過彎
+Vị trí này đang có vật phẩm~An item is already here~此位置已有物品
+Tình huống mẫu · Pallet chắn lối từ P4 đến P5~Demo · A pallet blocks the path from P4 to P5~範例 · 棧板擋住了 P4 至 P5 的路線
+Đã về đầu tuyến~Returned to the start~已返回起點
+Trình duyệt chưa hỗ trợ chế độ toàn màn hình~Full screen is unavailable in this browser~此瀏覽器無法使用全螢幕模式
+Đã trở về vị trí trên tuyến nhiệm vụ~Returned to the mission route~已回到任務路線
+Không lưu được trên trình duyệt này. Vẫn có thể chạy ngay.~This browser could not save the route. You can still run it now.~此瀏覽器無法儲存路線，仍可立即執行。
+Tuyến mới~New route~新路線
+Mẫu · Tuyến B~Sample · Route B~範例 · 路線 B
+Tuyến {0}~Route {0}~路線 {0}
+Bỏ các thay đổi chưa lưu trên tuyến này?~Discard unsaved changes to this route?~要放棄這條路線尚未儲存的變更嗎？
+Xóa tuyến “{0}” khỏi trình duyệt?~Delete “{0}” from this browser?~要從此瀏覽器刪除路線「{0}」嗎？
+Một chiều~One way~單程
+{0} / 17 điểm~{0} / 17 points~{0} / 17 個路點
+Tối đa 17 điểm. Hãy xóa bớt điểm.~The limit is 17 points. Remove a point first.~最多可設定 17 個路點。請先刪除部分路點。
+Nhập tên tuyến.~Enter a route name.~請輸入路線名稱。
+Điểm đầu đang có vật phẩm. Hãy dời điểm hoặc vật phẩm.~An item blocks the start. Move the point or the item.~起點已有物品。請移動起點或物品。
+Ghi đè tuyến “{0}” đã lưu?~Overwrite the saved route “{0}”?~要覆寫已儲存的路線「{0}」嗎？
+Bắt đầu từ điểm đầu tuyến~Starting at the first point~從第一個路點出發
+Đã lưu trên trình duyệt · Nhấn Phát để chạy~Saved in this browser · Press Play to start~已儲存至此瀏覽器 · 按下播放開始執行
+Tốc độ ngoài khoảng mô phỏng.~Speed is outside the simulation range.~速度超出模擬範圍。
+Thời gian phải từ 0,2 đến 5 giây.~Time must be between 0.2 and 5 seconds.~時間必須介於 0.2 至 5 秒之間。
+Tuyến kín cần 3–17 điểm.~A loop needs 3–17 points.~封閉路線需要 3 至 17 個路點。
+Chọn từ 2 đến 17 điểm.~Select 2–17 points.~請選取 2 至 17 個路點。
+Kiểm tra lại số vòng.~Check the lap count.~請檢查圈數。
+Thông số điểm không hợp lệ.~Invalid point settings.~路點參數無效。
+{0} quá gần kệ hoặc tường.~{0} is too close to a rack or wall.~{0} 太靠近貨架或牆壁。
+Hai điểm liên tiếp cần cách nhau ít nhất 10 cm.~Consecutive points must be at least 10 cm apart.~相鄰路點至少須相隔 10 cm。
+{0} quá sát kệ hoặc tường.~{0} passes too close to a rack or wall.~{0} 路段太靠近貨架或牆壁。
+Giảm bán kính bo tại {0}.~Reduce the turn radius at {0}.~請縮小 {0} 的轉彎半徑。
+Chỉ cập nhật bản chia sẻ đang mở~Changes apply only to this shared session~僅更新目前開啟的分享內容
+Đã lưu bố cục kho trên trình duyệt~Warehouse layout saved in this browser~已將倉庫配置儲存至此瀏覽器
+Chỉ áp dụng trong phiên này · Trình duyệt không lưu được bố cục~Changes apply only to this session · Could not save the layout~僅套用至本次工作階段 · 瀏覽器無法儲存配置
+Không đọc được bố cục đã lưu · Đang dùng kho mẫu~Could not load the saved layout · Using the sample layout~無法讀取已儲存的配置 · 改用範例倉庫
+Đặt vật phẩm trong phạm vi nhà kho.~Place the item inside the warehouse.~請將物品放在倉庫範圍內。
+Chừa chỗ cho xe và điểm xuất phát.~Leave space for the AGV and the starting point.~請為車輛及起點預留空間。
+Vị trí này đã có kệ hoặc vật phẩm.~A rack or item is already here.~此位置已有貨架或物品。
+Vật phẩm ({0})~Items ({0})~物品 ({0})
+{0} chắn tuyến · Xe sẽ dừng trước vật cản~{0} blocks the route · The AGV will stop before it~{0} 擋住路線 · 車輛將在障礙物前停下
+Lái tay · Xe dừng khi sát vật phẩm.~Manual mode · The AGV stops near objects.~手動駕駛 · 車輛靠近物品時會停止。
+Đường đi thông thoáng~Route clear~路線暢通
+Chạm để đặt~Tap to place~點選以放置
+Kệ mẫu trùng xe hoặc điểm đầu. Hãy đưa xe về P4 trước.~A sample rack overlaps the AGV or start point. Return to P4 first.~範例貨架與車輛或起點重疊。請先讓車輛返回 P4。
+Đã dừng~Stopped~已停止
+Không tìm thấy lối an toàn. Hãy di chuyển hoặc dọn vật cản.~No safe path found. Move or remove the obstacle.~找不到安全路徑。請移動或移除障礙物。
+Xe sẽ tự đi tiếp khi lối đi thông thoáng.~The AGV will resume when the path is clear.~路線暢通後，車輛會自動繼續行駛。
+Né để đi vòng rồi nhập lại tuyến, hoặc chờ dọn lối.~Take a detour and rejoin the route, or wait for the path to clear.~選擇繞行後返回原路線，或等待障礙物移除。
+Đã tìm đường vòng · Giữ nguyên nhiệm vụ~Detour found · Continuing the mission~已找到繞行路徑 · 繼續原任務
+Liên kết không hợp lệ hoặc bị cắt ngắn. Đang mở kho của bạn.~Invalid or incomplete link. Opening your warehouse.~連結無效或不完整。正在開啟您的倉庫。
+Đã mở bản chia sẻ · Kho của bạn được giữ nguyên~Shared simulation opened · Your warehouse is unchanged~已開啟分享的模擬 · 您的倉庫維持原狀
+{0} điểm~{0} points~{0} 個路點
+{0} vòng~{0} laps~{0} 圈
+{0} vật phẩm~{0} items~{0} 件物品
+Ai có liên kết cũng xem được kịch bản này.~Anyone with the link can view this scenario.~任何擁有連結的人都能查看此模擬情境。
+Không tạo được liên kết. Hãy thử lại trên Chrome hoặc Edge.~Could not create the link. Try Chrome or Edge.~無法建立連結。請改用 Chrome 或 Edge 再試一次。
+Đã sao chép liên kết. Bạn có thể dán vào tin nhắn.~Link copied. Paste it into a message.~已複製連結，可貼到訊息中。
+Đã chọn liên kết. Nhấn Ctrl + C hoặc chọn Sao chép trên điện thoại.~Link selected. Press Ctrl + C or tap Copy on your phone.~已選取連結。請按 Ctrl + C，或在手機上點選「複製」。`.split('\n').map(line=>{
+  const row=line.split('~')
+  return [row[0],row]
+}))
+
+const locales=['vi','en','zh-Hant']
+let locale='vi'
+function tr(key,value){
+  const message=messages.get(key)?.[locales.indexOf(locale)]??key
+  if(value===undefined)return message
+  if(locale==='en'&&value===1&&key==='{0} vòng')return '1 lap'
+  if(locale==='en'&&value===1&&key==='{0} vật phẩm')return '1 item'
+  return message.replace('{0}',()=>value)
+}
+const languageBindings=[]
+function bindLabel(node,prop){
+  const original=node[prop],key=original.trim().replace(/\s+/g,' ')
+  if(messages.has(key)){
+    languageBindings.push(()=>node[prop]=locale==='vi'?original:original.replace(original.trim(),()=>tr(key)))
+  }else if(/^\d+,\d+/.test(key)){
+    languageBindings.push(()=>node[prop]=locale==='vi'?original:original.replace(',','.'))
+  }
+}
+const labelsWalker=document.createTreeWalker(document,NodeFilter.SHOW_TEXT)
+while(labelsWalker.nextNode()){
+  const node=labelsWalker.currentNode
+  if(!node.parentElement.closest('script,style,[data-lang]'))bindLabel(node,'data')
+}
+for(const el of document.querySelectorAll('[title],[aria-label],[placeholder]')){
+  for(const name of ['title','aria-label','placeholder']){
+    if(el.hasAttribute(name))bindLabel(el.getAttributeNode(name),'value')
+  }
+}
+function applyLanguage(next){
+  locale=locales.includes(next)?next:'vi'
+  document.documentElement.lang=locale
+  languageBindings.forEach(update=>update())
+  document.querySelectorAll('[data-lang]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.lang===locale))
+}
+let preferredLanguage
+try{preferredLanguage=localStorage.getItem('finepro.agv.language')}catch{}
+applyLanguage(preferredLanguage)
+
+  const showError=()=>document.querySelector('#loading span').textContent=tr('Không mở được mô hình 3D. Hãy dùng Chrome hoặc Edge có bật WebGL 2.')
   window.addEventListener('error',showError)
   window.addEventListener('unhandledrejection',showError)
 </script>
@@ -1643,14 +1925,14 @@ function driving(manual){
   $('manual').setAttribute('aria-pressed',manual)
   $('auto').setAttribute('aria-pressed',!manual)
   $('drivePad').hidden=!manual
-  $('statTitle').textContent=manual?'Hướng':'Vòng'
+  $('statTitle').textContent=manual?tr('Hướng'):tr('Vòng')
   $('path').disabled=manual
   shownLap=0
   restoreCamera();playState()
 }
 $('manual').onclick=()=>driving(true)
 $('auto').onclick=()=>{
-  if(hand){driving(false);say('Đã trở về vị trí trên tuyến nhiệm vụ')}
+  if(hand){driving(false);say(tr('Đã trở về vị trí trên tuyến nhiệm vụ'))}
   else openEditor(true)
 }
 function linePoints(task,lap){
@@ -1666,9 +1948,9 @@ try{
 }catch{ /* Local storage may be disabled in a file viewer. */ }
 function persist(next){
   try{localStorage.setItem(storageKey,JSON.stringify(next));routes=next;return true}
-  catch{$('validation').textContent='Không lưu được trên trình duyệt này. Vẫn có thể chạy ngay.';return false}
+  catch{$('validation').textContent=tr('Không lưu được trên trình duyệt này. Vẫn có thể chạy ngay.');return false}
 }
-const template={name:'Tuyến B',closed:true,laps:1,points:route.map(({name,x,z})=>({type:name[0],x,z}))}
+const template={get name(){return tr('Tuyến B')},closed:true,laps:1,points:route.map(({name,x,z})=>({type:name[0],x,z}))}
 function atCar(){
   const {x,z,yaw}=currentPose()
   return {type:'P',x,z,startYaw:wrap(yaw)}
@@ -1683,20 +1965,20 @@ function pickTool(type){
   document.querySelectorAll('[data-kind]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.kind===tool))
 }
 function refreshLibrary(){
-  $('library').replaceChildren(new Option('Tuyến mới','-1'),new Option('Mẫu · Tuyến B','-2'),...routes.map((s,i)=>new Option(s.name,i)))
+  $('library').replaceChildren(new Option(tr('Tuyến mới'),'-1'),new Option(tr('Mẫu · Tuyến B'),'-2'),...routes.map((s,i)=>new Option(s.name,i)))
   $('library').value=sourceIndex
   $('deleteRoute').disabled=sourceIndex<0
 }
 function loadRoute(index,spec){
   sourceIndex=index
   let n=1
-  while(routes.some(r=>r.name==='Tuyến '+n))n++
-  draft=structuredClone(spec??(index===-2?template:routes[index])??{name:'Tuyến '+n,points:[atCar()],laps:1,closed:false})
+  while(routes.some(r=>r.name===tr('Tuyến {0}',n)))n++
+  draft=structuredClone(spec??(index===-2?template:routes[index])??{name:tr('Tuyến {0}',n),points:[atCar()],laps:1,closed:false})
   historyStack=[];changed=false;selected=0
   $('routeName').value=draft.name
   pickTool('P');refreshLibrary();renderEditor()
 }
-function discard(){return !changed||confirm('Bỏ các thay đổi chưa lưu trên tuyến này?')}
+function discard(){return !changed||confirm(tr('Bỏ các thay đổi chưa lưu trên tuyến này?'))}
 $('editRoute').onclick=()=>openEditor(false)
 function openEditor(library){
   running=false;release();playState()
@@ -1712,7 +1994,7 @@ $('fresh').onclick=()=>{if(discard())loadRoute(-1)}
 $('dismiss').onclick=()=>{if(discard())$('editor').close()}
 $('editor').oncancel=e=>{if(!discard())e.preventDefault()}
 $('deleteRoute').onclick=()=>{
-  if(sourceIndex<0||!confirm('Xóa tuyến “'+routes[sourceIndex].name+'” khỏi trình duyệt?'))return
+  if(sourceIndex<0||!confirm(tr('Xóa tuyến “{0}” khỏi trình duyệt?',routes[sourceIndex].name)))return
   if(persist(routes.filter((_,i)=>i!==sourceIndex)))loadRoute(-1)
 }
 document.querySelectorAll('[data-kind]').forEach(b=>b.onclick=()=>pickTool(b.dataset.kind))
@@ -1721,14 +2003,17 @@ function renderEditor(fields=true){
   let task
   try{
     task=timedPlan(missionPlan(draft,field.filter(box=>box[4]==='longRack')),0)
-    $('validation').textContent=num(task.at(task.total).distance,2)+' m  ·  '+clock(task.total)+'  ·  '+(closed?laps+' vòng':'Một chiều')
-  }catch(e){$('validation').textContent=e.message}
+    $('validation').textContent=num(task.at(task.total).distance,2)+' m  ·  '+clock(task.total)+'  ·  '+(closed?tr('{0} vòng',laps):tr('Một chiều'))
+  }catch(e){
+    const point=e.message.match(/(?:Pa?|T)\d+(?: → (?:Pa?|T)\d+)?/)
+    $('validation').textContent=point?tr(e.message.replace(point[0],'{0}'),point[0]):tr(e.message)
+  }
   $('validation').classList.toggle('invalid',!task)
   $('saveRoute').disabled=$('runRoute').disabled=!task
   $('undo').disabled=!historyStack.length
   $('erase').disabled=!points.length
   $('fromCar').disabled=points.length>=17||(points.length>0&&gap(car,points[0])<.1)
-  $('count').textContent=points.length+' / 17 điểm'
+  $('count').textContent=tr('{0} / 17 điểm',points.length)
   const counts={P:0,Pa:0,T:0}
   const names=sourceIndex===-2&&!changed?route.map(p=>p.name):points.map(pt=>pt.type+(++counts[pt.type]))
   const line=task?linePoints(task,1):[...points,...(closed&&points.length?[points[0]]:[])].filter(pt=>Number.isFinite(pt.x)&&Number.isFinite(pt.z)).map(pt=>pt.x+','+pt.z).join(' ')
@@ -1769,7 +2054,7 @@ $('board').onpointerdown=e=>{
   const index=e.target.closest('[data-pt]')?.dataset.pt
   const pos=boardPoint(e)
   if(Math.abs(pos.x)>6||Math.abs(pos.z)>5)return
-  if(index==null&&draft.points.length>=17){$('validation').textContent='Tối đa 17 điểm. Hãy xóa bớt điểm.';return}
+  if(index==null&&draft.points.length>=17){$('validation').textContent=tr('Tối đa 17 điểm. Hãy xóa bớt điểm.');return}
   $('board').setPointerCapture(e.pointerId)
   if(index==null){
     remember()
@@ -1817,14 +2102,14 @@ for(const [id,field] of Object.entries({coordX:'x',coordY:'z',heading:'heading',
 }
 function applyRoute(run){
   const name=draft.name.trim()
-  if(!name){$('validation').textContent='Nhập tên tuyến.';$('routeName').focus();return}
+  if(!name){$('validation').textContent=tr('Nhập tên tuyến.');$('routeName').focus();return}
   const spec={...draft,name}
   if(field.some(box=>boxGap(spec.points[0],box)<.35)){
-    $('validation').textContent='Điểm đầu đang có vật phẩm. Hãy dời điểm hoặc vật phẩm.';return
+    $('validation').textContent=tr('Điểm đầu đang có vật phẩm. Hãy dời điểm hoặc vật phẩm.');return
   }
   if(!run){
     const next=routes.slice(),idx=next.findIndex(t=>t.name===name)
-    if(idx>=0&&idx!==sourceIndex&&!confirm('Ghi đè tuyến “'+name+'” đã lưu?'))return
+    if(idx>=0&&idx!==sourceIndex&&!confirm(tr('Ghi đè tuyến “{0}” đã lưu?',name)))return
     next[idx<0?next.length:idx]=spec
     if(!persist(next))return
   }
@@ -1834,16 +2119,16 @@ function applyRoute(run){
   elapsed=0;wait=false;running=run
   setPlan();playState();restoreCamera()
   $('camera').value=innerWidth<=820?'follow':'wide'
-  say(run?'Bắt đầu từ điểm đầu tuyến':'Đã lưu trên trình duyệt · Nhấn Phát để chạy')
+  say(run?tr('Bắt đầu từ điểm đầu tuyến'):tr('Đã lưu trên trình duyệt · Nhấn Phát để chạy'))
 }
 $('saveRoute').onclick=()=>applyRoute(false)
 $('runRoute').onclick=()=>applyRoute(true)
 
 const itemTypes={
-  crate:{label:'Hộp hàng',size:[.5,.5]},
-  rack:{label:'Kệ ngắn',size:[.72,1.4]},
-  longRack:{label:'Kệ dài',size:[.94,4.26]},
-  pallet:{label:'Pallet',size:[.46,.46]}
+  crate:{get label(){return tr('Hộp hàng')},size:[.5,.5]},
+  rack:{get label(){return tr('Kệ ngắn')},size:[.72,1.4]},
+  longRack:{get label(){return tr('Kệ dài')},size:[.94,4.26]},
+  pallet:{get label(){return tr('Pallet')},size:[.46,.46]}
 }
 let field=[],samplePallet=false,block=null,holding=false,noPath=false
 let layout=[],picked=-1,piece='crate',itemDrag=null,undoStack=[],resumeItems=false
@@ -1861,13 +2146,13 @@ function itemSvg(list,selected=-1){
 }
 const layoutKey='finepro.ys-ais01.layout.v1'
 function saveLayout(){
-  if(sharedSession){say('Chỉ cập nhật bản chia sẻ đang mở');return}
+  if(sharedSession){say(tr('Chỉ cập nhật bản chia sẻ đang mở'));return}
   try{
     // Keep a valid starting mission when a custom layout covers the sample's P4.
     const fallback=field.some(box=>boxGap(route[0],box)<.35)?activeRoute:null
     localStorage.setItem(layoutKey,JSON.stringify({objects:field,fallback}))
-    say('Đã lưu bố cục kho trên trình duyệt')
-  }catch{say('Chỉ áp dụng trong phiên này · Trình duyệt không lưu được bố cục')}
+    say(tr('Đã lưu bố cục kho trên trình duyệt'))
+  }catch{say(tr('Chỉ áp dụng trong phiên này · Trình duyệt không lưu được bố cục'))}
 }
 function validateLayout(objects,fallback){
   const start=fallback?missionPlan(fallback).at(0):route[0]
@@ -1889,15 +2174,15 @@ function loadLayout(){
       list=objects
       if(fallback){activeRoute=fallback;setPlan()}
     }
-  }catch{say('Không đọc được bố cục đã lưu · Đang dùng kho mẫu')}
+  }catch{say(tr('Không đọc được bố cục đã lưu · Đang dùng kho mẫu'))}
   installField(list)
 }
 function placementError(box,others,poses,skip=-1){
   const [x,z,w,h]=box
-  if(Math.abs(x)+w/2>5.9||Math.abs(z)+h/2>4.9)return 'Đặt vật phẩm trong phạm vi nhà kho.'
-  if(poses.some(p=>boxGap(p,box)<.35))return 'Chừa chỗ cho xe và điểm xuất phát.'
+  if(Math.abs(x)+w/2>5.9||Math.abs(z)+h/2>4.9)return tr('Đặt vật phẩm trong phạm vi nhà kho.')
+  if(poses.some(p=>boxGap(p,box)<.35))return tr('Chừa chỗ cho xe và điểm xuất phát.')
   const overlap=([a,b,c,d])=>Math.abs(a-x)<(w+c)/2+.01&&Math.abs(b-z)<(h+d)/2+.01
-  if(others.some((o,i)=>i!==skip&&overlap(o)))return 'Vị trí này đã có kệ hoặc vật phẩm.'
+  if(others.some((o,i)=>i!==skip&&overlap(o)))return tr('Vị trí này đã có kệ hoặc vật phẩm.')
   return ''
 }
 function checkPlace(box,skip){
@@ -1918,7 +2203,7 @@ function renderItems(){
     <g transform="translate(${p.x} ${p.z}) rotate(${p.yaw*180/Math.PI})"><circle r=".31" fill="#143833" stroke="#6ff6c3" stroke-width=".035"/><path d="M0 -.24 L.17 .18 L0 .12 L-.17 .18Z" fill="#6ff6c3"/></g>
     ${itemSvg(layout,picked)}`
   if(itemDrag)return
-  $('itemCount').textContent='Vật phẩm ('+layout.length+')'
+  $('itemCount').textContent=tr('Vật phẩm ({0})',layout.length)
   $('clearItems').disabled=!layout.length
   $('undoItems').disabled=!undoStack.length
   $('selectionTools').hidden=picked<0
@@ -1936,8 +2221,8 @@ function renderItems(){
   }))
   list.scrollTop=scroll
   const hit=!hand&&findBlock(plan,elapsed,layout)
-  itemMessage(hit?itemTypes[layout[hit.index][4]].label+' '+(hit.index+1)+' chắn tuyến · Xe sẽ dừng trước vật cản':
-    hand?'Lái tay · Xe dừng khi sát vật phẩm.':'Đường đi thông thoáng',!!hit)
+  itemMessage(hit?tr('{0} chắn tuyến · Xe sẽ dừng trước vật cản',itemTypes[layout[hit.index][4]].label+' '+(hit.index+1)):
+    hand?tr('Lái tay · Xe dừng khi sát vật phẩm.'):tr('Đường đi thông thoáng'),!!hit)
 }
 function openItems(){
   resumeItems=running
@@ -1967,7 +2252,7 @@ document.querySelectorAll('[data-item]').forEach(b=>b.onclick=()=>{
   piece=b.dataset.item
   document.querySelectorAll('[data-item]').forEach(el=>el.setAttribute('aria-pressed',el===b))
   const [w,h]=itemTypes[piece].size
-  itemMessage(itemTypes[piece].label+' · '+num(w,2)+' × '+num(h,2)+' m · Chạm để đặt',false)
+  itemMessage(itemTypes[piece].label+' · '+num(w,2)+' × '+num(h,2)+' m · '+tr('Chạm để đặt'),false)
 })
 function rememberItems(){
   undoStack.push({list:layout.slice(),index:picked})
@@ -1981,7 +2266,7 @@ $('clearItems').onclick=()=>{rememberItems();layout=[];picked=-1;renderItems()}
 $('restoreItems').onclick=()=>{
   const poses=[currentPose(),plan.at(0),plan.at(elapsed)]
   if(defaultLayout.some(box=>placementError(box,[],poses))){
-    itemMessage('Kệ mẫu trùng xe hoặc điểm đầu. Hãy đưa xe về P4 trước.',true)
+    itemMessage(tr('Kệ mẫu trùng xe hoặc điểm đầu. Hãy đưa xe về P4 trước.'),true)
     return
   }
   rememberItems();layout=defaultLayout.slice();picked=-1;renderItems()
@@ -2038,9 +2323,9 @@ function refreshBlock(){
 }
 function showDecision(){
   const name=itemTypes[field[block.index][4]].label+' '+(block.index+1)
-  $('blockedTitle').textContent=(holding?'Đang chờ · ':'Đã dừng · ')+name
-  $('blockInfo').textContent=noPath?'Không tìm thấy lối an toàn. Hãy di chuyển hoặc dọn vật cản.':
-    holding?'Xe sẽ tự đi tiếp khi lối đi thông thoáng.':'Né để đi vòng rồi nhập lại tuyến, hoặc chờ dọn lối.'
+  $('blockedTitle').textContent=(holding?tr('Đang chờ'):tr('Đã dừng'))+' · '+name
+  $('blockInfo').textContent=noPath?tr('Không tìm thấy lối an toàn. Hãy di chuyển hoặc dọn vật cản.'):
+    holding?tr('Xe sẽ tự đi tiếp khi lối đi thông thoáng.'):tr('Né để đi vòng rồi nhập lại tuyến, hoặc chờ dọn lối.')
   $('hold').setAttribute('aria-pressed',holding)
   $('avoid').disabled=noPath
   $('hold').disabled=holding
@@ -2058,7 +2343,7 @@ $('avoid').onclick=()=>{
   if(!next){holding=noPath=true;playState();return}
   usePlan(next)
   running=!wait
-  say('Đã tìm đường vòng · Giữ nguyên nhiệm vụ')
+  say(tr('Đã tìm đường vòng · Giữ nguyên nhiệm vụ'))
   playState()
 }
 
@@ -2117,7 +2402,7 @@ async function openShared(){
   let state
   try{state=await readScenario(location.hash.slice(5))}
   catch{
-    say('Liên kết không hợp lệ hoặc bị cắt ngắn. Đang mở kho của bạn.')
+    say(tr('Liên kết không hợp lệ hoặc bị cắt ngắn. Đang mở kho của bạn.'))
     return false
   }
   sharedSession=true
@@ -2131,7 +2416,7 @@ async function openShared(){
   setPlan()
   installField(state.objects)
   $('exitShared').hidden=false
-  say('Đã mở bản chia sẻ · Kho của bạn được giữ nguyên')
+  say(tr('Đã mở bản chia sẻ · Kho của bạn được giữ nguyên'))
   return true
 }
 $('exitShared').onclick=()=>{
@@ -2144,14 +2429,14 @@ $('share').onclick=async()=>{
   const input=$('shareUrl')
   input.value=''
   $('copyShare').disabled=true
-  $('sharedName').textContent=activeRoute?.name??'Tuyến B'
-  $('sharedInfo').textContent=plan.points.length+' điểm · '+plan.laps+' vòng · '+field.length+' vật phẩm · '+num(Number($('cruise').value),2)+' m/s'
-  $('shareNotice').textContent='Ai có liên kết cũng xem được kịch bản này.'
+  $('sharedName').textContent=activeRoute?.name??tr('Tuyến B')
+  $('sharedInfo').textContent=tr('{0} điểm',plan.points.length)+' · '+tr('{0} vòng',plan.laps)+' · '+tr('{0} vật phẩm',field.length)+' · '+num(Number($('cruise').value),2)+' m/s'
+  $('shareNotice').textContent=tr('Ai có liên kết cũng xem được kịch bản này.')
   $('shareDialog').showModal()
   try{
     input.value=await shareLink()
     $('copyShare').disabled=false
-  }catch{$('shareNotice').textContent='Không tạo được liên kết. Hãy thử lại trên Chrome hoặc Edge.'}
+  }catch{$('shareNotice').textContent=tr('Không tạo được liên kết. Hãy thử lại trên Chrome hoặc Edge.')}
 }
 $('closeShare').onclick=()=>$('shareDialog').close()
 $('shareUrl').onclick=e=>e.target.select()
@@ -2159,10 +2444,10 @@ $('copyShare').onclick=async()=>{
   const input=$('shareUrl')
   try{
     await navigator.clipboard.writeText(input.value)
-    $('shareNotice').textContent='Đã sao chép liên kết. Bạn có thể dán vào tin nhắn.'
+    $('shareNotice').textContent=tr('Đã sao chép liên kết. Bạn có thể dán vào tin nhắn.')
   }catch{
     input.focus();input.select()
-    $('shareNotice').textContent='Đã chọn liên kết. Nhấn Ctrl + C hoặc chọn Sao chép trên điện thoại.'
+    $('shareNotice').textContent=tr('Đã chọn liên kết. Nhấn Ctrl + C hoặc chọn Sao chép trên điện thoại.')
   }
 }
 
@@ -2180,7 +2465,7 @@ function resize(){
   camera.aspect=w/h
   dirty=true
 }
-const num=(v,n=1)=>v.toFixed(n).replace('.',',')
+const num=(v,n=1)=>v.toFixed(n).replace('.',locale==='vi'?',':'.')
 const clock=t=>[Math.floor(t/60),Math.floor(t%60)].map(n=>String(n).padStart(2,'0')).join(':')
 function say(s){
   clearTimeout(showHintTimer)
@@ -2197,13 +2482,13 @@ function iconButton(id,icon,title){
 function playState(){
   document.body.classList.toggle("blocked",wait)
   const play=running&&!wait
-  iconButton('play',play?'pause':'play',play?'Tạm dừng':'Phát mô phỏng')
+  iconButton('play',play?'pause':'play',play?tr('Tạm dừng'):tr('Phát mô phỏng'))
   $('play').disabled=wait
   $('timeline').disabled=wait
   $('timeline').value=elapsed
   $('decision').hidden=!wait
   if(wait)showDecision()
-  $('return').innerHTML='<i data-lucide="play"></i>'+(hand?'Về lái tay':wait?'Xem vật cản':'Chạy mô phỏng')
+  $('return').innerHTML='<i data-lucide="play"></i>'+(hand?tr('Về lái tay'):wait?tr('Xem vật cản'):tr('Chạy mô phỏng'))
   lucide.createIcons()
   dirty=true
 }
@@ -2240,7 +2525,7 @@ function changeMode(next){
   document.body.dataset.mode=next
   document.querySelectorAll('[data-view]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.view===next))
   $('minimap').setAttribute('aria-expanded','false')
-  $('minimap').setAttribute('aria-label','Mở rộng bản đồ')
+  $('minimap').setAttribute('aria-label',tr('Mở rộng bản đồ'))
   factory.visible=next==='factory';sensor.visible=next==='sensor';product.visible=next==='product'
   scene.background=new T.Color(factory.visible?0xc4d4df:sensor.visible?0x081424:0xf1f5fa)
   scene.fog=factory.visible?new T.FogExp2(0xb9c9d4,.07):null
@@ -2249,7 +2534,7 @@ function changeMode(next){
   key.intensity=sensor.visible?1.6:2.6
   fill.color.set(sensor.visible?0x6de2ff:0xdcecff)
   renderer.toneMappingExposure=factory.visible?1.08:1
-  $('eyebrow').textContent=factory.visible?'Kho hàng':'LiDAR 2D'
+  $('eyebrow').textContent=factory.visible?tr('Kho hàng'):tr('LiDAR 2D')
   $('tags').hidden=!product.visible
   restoreCamera()
   resize()
@@ -2307,16 +2592,16 @@ function annotations(){
   if(tags.hidden)return
   const side=camera.position.x>0?1:-1
   const points=[
-    ['LiDAR 2D',V(0,.215,0),.18,-.16],
-    ['Vỏ xe',V(side*.127,.125,-.20),.22,-.15],
-    ['Bánh xe',V(side*.157,.05,.11),-.20,.12]
+    [tr('LiDAR 2D'),V(0,.215,0),.18,-.16],
+    [tr('Vỏ xe'),V(side*.127,.125,-.20),.22,-.15],
+    [tr('Bánh xe'),V(side*.157,.05,.11),-.20,.12]
   ]
   let labels='',lines=''
   for(const [name,v,dx,dy] of points){
     v.project(camera)
     const x=(v.x+1)*w/2,y=(1-v.y)*h/2
     if(x<0||x>w||y<0||y>h)continue
-    const tx=Math.min(w-56,Math.max(54,x+(name!=='LiDAR 2D'&&side<0?-dx:dx)*w))
+    const tx=Math.min(w-56,Math.max(54,x+(name!==tr('LiDAR 2D')&&side<0?-dx:dx)*w))
     const ty=Math.max(30,Math.min(h-72,y+dy*h))
     lines+='<path d="M'+x+' '+y+' L'+tx+' '+ty+'" stroke="#2364bd" stroke-width="1.5"/><circle cx="'+x+'" cy="'+y+'" r="5" stroke="white" stroke-width="1.5" fill="#1664dd"/>'
     labels+='<span class="tag" style="left:'+tx+'px;top:'+ty+'px">'+name+'</span>'
@@ -2345,19 +2630,19 @@ function display(p){
     floorGrid.visible=$('grid').checked
   }else{
     robot.position.set(p.x,0,p.z);robot.rotation.y=-p.yaw
-    $('routeTitle').textContent=hand?'Lái tay':activeRoute?.name??'Tuyến B'
+    $('routeTitle').textContent=hand?tr('Lái tay'):activeRoute?.name??tr('Tuyến B')
     const station=plan.legs.find(l=>l.start+l.seconds>elapsed&&l.kind==='wait')
-    const action=p.kind==='turn'?'Xoay tại '+p.target:p.kind==='wait'?'Dừng tại '+p.target:'Đang đến '+p.target
-    $('mission').textContent=hand?(p.blocked?'Đã chặn xe':p.speed>0?'Đang tiến':p.speed<0?'Đang lùi':p.spin?'Đang xoay':'Lái tay'):
-      ended?'Hoàn thành':wait?(holding?'Đang chờ':'Gặp vật cản'):detouring?'Đang đi vòng':!running?(elapsed?'Tạm dừng':'Sẵn sàng'):action
-    $('target').textContent=hand?(p.blocked?'Có vật cản · Đổi hướng':'X '+num(p.x,2)+'  ·  Y '+num(-p.z,2)+' m'):
-      ended?'Đã chạy đủ '+plan.laps+' vòng':p.kind==='wait'?'Chờ '+num(p.remaining)+' giây':
-      (station?'Trạm đích '+station.target:'Đích '+plan.legs.at(-1).target)+'  ·  Vòng '+p.lap+' / '+plan.laps
+    const action=p.kind==='turn'?tr('Xoay tại {0}',p.target):p.kind==='wait'?tr('Dừng tại {0}',p.target):tr('Đang đến {0}',p.target)
+    $('mission').textContent=hand?(p.blocked?tr('Đã chặn xe'):p.speed>0?tr('Đang tiến'):p.speed<0?tr('Đang lùi'):p.spin?tr('Đang xoay'):tr('Lái tay')):
+      ended?tr('Hoàn thành'):wait?(holding?tr('Đang chờ'):tr('Gặp vật cản')):detouring?tr('Đang đi vòng'):!running?(elapsed?tr('Đã tạm dừng'):tr('Sẵn sàng')):action
+    $('target').textContent=hand?(p.blocked?tr('Có vật cản · Đổi hướng'):'X '+num(p.x,2)+'  ·  Y '+num(-p.z,2)+' m'):
+      ended?tr('Đã chạy đủ {0} vòng',plan.laps):p.kind==='wait'?tr('Chờ {0} giây',num(p.remaining)):
+      (station?tr('Trạm đích {0}',station.target):tr('Đích {0}',plan.legs.at(-1).target))+'  ·  '+tr('Vòng')+' '+p.lap+' / '+plan.laps
     $('lap').textContent=hand?Math.round(wrap(Math.PI/2-p.yaw)*180/Math.PI)+'°':p.lap+' / '+plan.laps
     const moving=!hand&&running&&!wait&&p.kind==='move'
     const stageName=!moving?'':p.acceleration>.0001?'up':p.acceleration<-.0001?'down':Math.abs(p.curve??0)>.0001?'bend':''
     $('phase').dataset.stage=stageName
-    $('phase').textContent=stageName==='up'?'Tăng tốc':stageName==='down'?'Giảm tốc':stageName==='bend'?'Bo cua':'Vận tốc'
+    $('phase').textContent=stageName==='up'?tr('Tăng tốc'):stageName==='down'?tr('Giảm tốc'):stageName==='bend'?tr('Bo cua'):tr('Vận tốc')
     $('speed').textContent=num(hand||running&&!wait?p.speed:0,2)
     $('meters').textContent=num(p.distance)
     $('clock').textContent=clock(elapsed)
@@ -2377,7 +2662,7 @@ function display(p){
 function seek(time){
   if(time<elapsed){
     if(field.some(box=>boxGap(plan.at(time),box)<=.33)){
-      say('Vị trí này đang có vật phẩm');playState();return
+      say(tr('Vị trí này đang có vật phẩm'));playState();return
     }
     elapsed=Math.max(0,time)
     refreshBlock()
@@ -2397,7 +2682,7 @@ function startObstacle(){
   }
   running=true
   restoreCamera()
-  say('Tình huống mẫu · Pallet chắn lối từ P4 đến P5')
+  say(tr('Tình huống mẫu · Pallet chắn lối từ P4 đến P5'))
   playState()
 }
 function toggle(){
@@ -2429,7 +2714,7 @@ $('reset').onclick=()=>{
   running=false
   if(samplePallet){samplePallet=false;installField(field.slice(0,-1))}
   setPlan();playState()
-  say('Đã về đầu tuyến')
+  say(tr('Đã về đầu tuyến'))
 }
 $('timeline').oninput=e=>seek(Number(e.target.value))
 function drawTiming(){
@@ -2473,13 +2758,13 @@ $('layerButton').onclick=()=>{
 $('minimap').onclick=()=>{
   const open=$('minimap').getAttribute('aria-expanded')!=='true'
   $('minimap').setAttribute('aria-expanded',open)
-  $('minimap').setAttribute('aria-label',open?'Thu gọn bản đồ':'Mở rộng bản đồ')
+  $('minimap').setAttribute('aria-label',open?tr('Thu gọn bản đồ'):tr('Mở rộng bản đồ'))
 }
 $('full').onclick=async()=>{
   try{if(!document.fullscreenElement)await document.documentElement.requestFullscreen();else await document.exitFullscreen()}
-  catch{say('Trình duyệt chưa hỗ trợ chế độ toàn màn hình')}
+  catch{say(tr('Trình duyệt chưa hỗ trợ chế độ toàn màn hình'))}
 }
-document.onfullscreenchange=()=>iconButton('full',document.fullscreenElement?'minimize':'maximize',document.fullscreenElement?'Thoát toàn màn hình':'Toàn màn hình')
+document.onfullscreenchange=()=>iconButton('full',document.fullscreenElement?'minimize':'maximize',document.fullscreenElement?tr('Thoát toàn màn hình'):tr('Toàn màn hình'))
 document.querySelectorAll('aside input[type=checkbox]').forEach(el=>el.oninput=()=>dirty=true)
 function zoomBy(factor){zoom=Math.min(product.visible?1.75:2.1,Math.max(product.visible?.48:.64,zoom*factor));dirty=true}
 $('plus').onclick=()=>zoomBy(.85)
@@ -2513,6 +2798,7 @@ canvas.onpointermove=e=>{
 }
 canvas.onlostpointercapture=canvas.onpointercancel=canvas.onpointerup=e=>pointers.delete(e.pointerId)
 document.onkeydown=e=>{
+  if($('languages').matches(':popover-open')||(e.target.closest('#language')&&e.code==='Space'))return
   if($('shareDialog').open||$('objects').open||$('editor').open||driveKey(e))return
   if(e.key==='Escape'&&$('minimap').getAttribute('aria-expanded')==='true')$('minimap').click()
   if(e.target.closest('button,input,select'))return
@@ -2520,6 +2806,25 @@ document.onkeydown=e=>{
   if(e.key==='+'||e.key==='=')zoomBy(.85)
   if(e.key==='-')zoomBy(1.18)
   if(e.key.startsWith('Arrow'))turnBy(e.key==='ArrowLeft'?-20:e.key==='ArrowRight'?20:0,e.key==='ArrowUp'?20:e.key==='ArrowDown'?-20:0)
+}
+$('languages').onbeforetoggle=e=>{
+  if(e.newState==='open')release()
+}
+for(const button of document.querySelectorAll('[data-lang]')){
+  button.onclick=()=>{
+    applyLanguage(button.dataset.lang)
+    try{localStorage.setItem('finepro.agv.language',locale)}catch{}
+    $('languages').hidePopover()
+    $('language').focus()
+    $('hint').hidden=true
+    $('eyebrow').textContent=factory.visible?tr('Kho hàng'):tr('LiDAR 2D')
+    $('statTitle').textContent=hand?tr('Hướng'):tr('Vòng')
+    $('minimap').setAttribute('aria-label',$('minimap').getAttribute('aria-expanded')==='true'?tr('Thu gọn bản đồ'):tr('Mở rộng bản đồ'))
+    document.onfullscreenchange()
+    $('limit').oninput()
+    drawTiming()
+    playState()
+  }
 }
 window.addEventListener('resize',resize)
 document.onvisibilitychange=()=>{release();lastStamp=performance.now()}
