@@ -1706,6 +1706,8 @@ function inspect(name){
   $('catalog').hidden=!catalog
   document.querySelector('main').inert=catalog
   document.body.dataset.view=catalog?'products':name?'model':'map'
+  const hash=name?'#'+document.body.dataset.view:''
+  if(location.hash!==hash)history.replaceState(history.state,'',location.href.split('#')[0]+hash)
   for(const tab of document.querySelectorAll('.tabs button')){
     const selected=tab.id===document.body.dataset.view
     tab.classList.toggle('on',selected)
@@ -1819,7 +1821,12 @@ function frame(now){
   renderer.render(scene,camera);requestAnimationFrame(frame)
 }
 try{restore(JSON.parse(localStorage.getItem(storage))||sample())}catch{restore(sample())}
-inspect('');if(!nodes.size)tool('add')
+function openView(){
+  inspect(location.hash==='#products'?'products':location.hash==='#model'?'body':'')
+  dirty=true
+}
+addEventListener('hashchange',openView)
+openView();if(!nodes.size)tool('add')
 $('loading').hidden=true;frame(last)
 
 function projectLabels(){
