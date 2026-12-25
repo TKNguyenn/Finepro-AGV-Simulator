@@ -510,6 +510,18 @@ body[data-view="products"] main{visibility:hidden}
   #brief .trial{background:#e7f5f4;border-color:#007c7c}
 }
 
+#tagEditor{margin-top:9px;border:1px solid var(--line2);border-radius:12px;background:var(--surf);padding:12px;color:var(--ink2);font-size:12px}
+.floorReadout,.tagHead{display:flex;align-items:center;gap:12px;margin-bottom:9px}
+#floorImage{width:42%;height:auto;border:2px solid var(--teal);border-radius:5px}
+.floorReadout b{color:var(--ink)}
+#tagFit{display:block;margin-top:5px;color:var(--ok)}
+#tagFit.clipped{color:var(--red)}
+.tagHead input{background:var(--surf2);border:1px solid var(--line2);color:var(--ink);border-radius:6px;padding:5px;width:72px}
+.tagHead button{color:var(--gold);margin-left:auto;padding:6px}
+#tagEditor>label{display:grid;grid-template-columns:78px 1fr 57px;align-items:center;gap:6px;min-height:29px}
+#tagEditor input[type=range]{min-width:0;width:100%;accent-color:var(--teal);cursor:pointer}
+#tagEditor output{text-align:right;color:var(--teal);font:12px var(--mono)}
+#tagEditor small{display:block;margin-top:6px;font-size:11px}
 .covers{display:flex;gap:8px;margin-top:10px}
 .covers button{flex:1;padding:10px 4px;border:1px solid var(--line2);border-radius:10px;background:var(--surf2);color:var(--ink);font-size:13px;font-weight:600}
 .covers button:hover,.covers button[aria-pressed=true]{border-color:var(--gold-line);color:var(--gold);background:var(--gold-soft)}
@@ -719,6 +731,21 @@ body[data-view="products"] main{visibility:hidden}
         <button aria-pressed="false"><span>Ẩn vỏ trước</span><span>Hiện vỏ trước</span></button>
         <button aria-pressed="false"><span>Ẩn vỏ sau</span><span>Hiện vỏ sau</span></button>
       </div>
+      <div id="floorPanel" hidden>
+        <div class="covers"><button id="floorToggle" aria-pressed="true"><span>Hiện vùng nhìn camera</span><span>Ẩn vùng nhìn camera</span></button></div>
+        <div id="tagEditor">
+          <div class="floorReadout">
+            <canvas width="364" height="272" id="floorImage"></canvas>
+            <div><b>IMX296 · 110 mm</b><div id="footprint"></div><strong role="status" id="tagFit"></strong></div>
+          </div>
+          <div class="tagHead"><label for="floorId">36h11 · ID</label><input id="floorId" type="number" min="1" max="256" value="1"><button id="tagReset">Đặt lại</button></div>
+          <label><span>Cạnh tem</span><input type="range" id="tagSide" min="20" max="150" value="50"><output></output></label>
+          <label><span>Góc xoay</span><input type="range" id="tagAngle" min="-180" max="180" value="0"><output></output></label>
+          <label><span>Lệch ngang</span><input type="range" id="tagX" min="-100" max="100" value="0"><output></output></label>
+          <label><span>Lệch dọc</span><input type="range" id="tagY" min="-100" max="100" value="0"><output></output></label>
+          <small>Cạnh tem gồm viền trắng. Khung nhìn ước tính, chưa hiệu chuẩn.</small>
+        </div>
+      </div>
       <div class="covers" id="fovRow">
         <button id="fov" aria-pressed="false"><span>Hiện vùng nhìn camera</span><span>Ẩn vùng nhìn camera</span></button>
       </div>
@@ -870,6 +897,15 @@ M12 3,9 mm F2.8 · Nét cố định~M12 3.9 mm F2.8 · Fixed focus~M12 3.9 mm F
 Góc nhìn 73,4° ngang × 50,1° dọc~FOV 73.4° H × 50.1° V~視角 水平 73.4° × 垂直 50.1°
 Tạm tính camera kèm lens M12 và cáp USB-C 1 m~Subtotal including M12 lens and 1 m USB-C cable~含 M12 鏡頭及 1 公尺 USB-C 線材的小計
 Chưa gồm gá, thuế và vận chuyển. Camera dùng nguồn USB 5 V, tối đa 1,5 W.~Mount, taxes and shipping excluded. USB power 5 V, up to 1.5 W.~不含支架、稅金及運費。USB 供電 5 V，最大功耗 1.5 W。
+Cạnh tem~Tag size~標籤邊長
+Góc xoay~Rotation~旋轉角度
+Lệch ngang~Horizontal~水平偏移
+Lệch dọc~Vertical~垂直偏移
+Cạnh tem gồm viền trắng. Khung nhìn ước tính, chưa hiệu chuẩn.~Size includes the white border. Estimated view before calibration.~邊長含白邊。視野為校正前的估計值。
+Trọn tem~Fully in frame~完整入鏡
+Tem bị cắt~Partially clipped~部分超出
+Ngoài khung~Out of frame~完全超出
+Đặt lại~Reset~重設
 Ngôn ngữ~Language~語言
 Chế độ xem~View mode~檢視模式
 Bản đồ kho~Warehouse map~倉庫地圖
@@ -1656,6 +1692,7 @@ document.querySelectorAll('[data-tool]').forEach(b=>b.onclick=()=>tool(b.dataset
 $('language').onchange=e=>{
   applyLanguage(e.target.value)
   sync()
+  if(part==="reader")updateFloor()
   if(partInfo)$('info').textContent=tr(partInfo)
   updateSaveLabel()
   $('speed').oninput()
@@ -1789,7 +1826,69 @@ $('fov').onclick=()=>{
   $('fov').setAttribute('aria-pressed',String(!field.visible))
   inspect(part)
 }
-const coverButtons=document.querySelectorAll('.covers:not(#fovRow) button')
+// Nominal pinhole footprint in mm. Replace with calibrated intrinsics after installation.
+const floorView=new T.Group(), mmPerPixel=110*0.00345/4.4
+const halfW=1456*mmPerPixel/2,halfH=1088*mmPerPixel/2
+floorView.visible=false
+robot.add(floorView)
+const floorCorners=[[-1,-1],[1,-1],[1,1],[-1,1]].map(([x,z])=>V(x*halfW/1000,0,z*halfH/1000))
+const apex=V(0,.110,0)
+const volume=new T.BufferGeometry().setFromPoints([apex,...floorCorners])
+volume.setIndex([0,1,2,0,2,3,0,3,4,0,4,1,1,2,3,1,3,4])
+const wash=flat(0x00cde3,.16)
+wash.side=T.DoubleSide
+mesh(floorView,volume,wash)
+const edges3D=floorCorners.flatMap((p,i)=>[apex,p,p,floorCorners[(i+1)%4]])
+const outline=new T.LineBasicMaterial({color:0x006577,toneMapped:false})
+floorView.add(new T.LineSegments(new T.BufferGeometry().setFromPoints(edges3D),outline))
+const tagMap=new T.CanvasTexture(tagImage(1))
+tagMap.colorSpace=T.SRGBColorSpace
+tagMap.magFilter=T.NearestFilter
+const floorTag=plane(floorView,1,1,new T.MeshBasicMaterial({map:tagMap,side:T.DoubleSide,toneMapped:false}))
+const tagInputs=$('tagEditor').querySelectorAll('input')
+function updateFloor(){
+  const [id,size,angle,x,y]=Array.from(tagInputs,input=>input.valueAsNumber)
+  if(!Number.isInteger(id)||id<1||id>codes.length)return
+  for(const input of tagInputs){
+    if(input.type==='range')input.nextElementSibling.value=input.value+(input.id==='tagAngle'?'°':' mm')
+  }
+  const rad=angle*Math.PI/180,c=Math.cos(rad),s=Math.sin(rad)
+  const image=tagImage(id)
+  if(tagMap.image!==image){tagMap.image=image;tagMap.needsUpdate=true}
+  floorTag.position.set(x/1000,0,-y/1000)
+  floorTag.scale.setScalar(size/1000)
+  floorTag.rotation.z=rad
+  const ctx=$('floorImage').getContext('2d')
+  ctx.fillStyle='#b7cbd4';ctx.fillRect(0,0,364,272)
+  ctx.save();ctx.translate(182,136);ctx.scale(1/(4*mmPerPixel),1/(4*mmPerPixel))
+  ctx.translate(x,-y);ctx.rotate(-rad);ctx.imageSmoothingEnabled=false
+  ctx.drawImage(image,-size/2,-size/2,size,size);ctx.restore()
+  // Test the frame axes and both rotated tag axes, including the white border.
+  const r=size/2,extent=r*(Math.abs(c)+Math.abs(s))
+  const fits=Math.abs(x)+extent<=halfW&&Math.abs(y)+extent<=halfH
+  const outside=Math.abs(x)>=halfW+extent||Math.abs(y)>=halfH+extent||
+    Math.abs(x*c+y*s)>=r+halfW*Math.abs(c)+halfH*Math.abs(s)||
+    Math.abs(y*c-x*s)>=r+halfW*Math.abs(s)+halfH*Math.abs(c)
+  $('footprint').textContent='≈ '+Math.round(2*halfW)+' × '+Math.round(2*halfH)+' mm'
+  $('tagFit').textContent=tr(fits?'Trọn tem':outside?'Ngoài khung':'Tem bị cắt')
+  $('tagFit').classList.toggle('clipped',!fits)
+  outline.color.set(fits?0x006577:0xd33d30)
+}
+$('tagEditor').oninput=updateFloor
+$('floorId').onchange=()=>{
+  $('floorId').value=Math.min(codes.length,Math.max(1,Math.round(+$('floorId').value)))
+  updateFloor()
+}
+$('tagReset').onclick=()=>{
+  for(const input of tagInputs)input.value=input.defaultValue
+  updateFloor()
+}
+$('floorToggle').onclick=()=>{
+  $('tagEditor').hidden=!$('tagEditor').hidden
+  $('floorToggle').setAttribute('aria-pressed',String(!$('tagEditor').hidden))
+  inspect(part)
+}
+const coverButtons=document.querySelectorAll('#detail > .covers:not(#fovRow) button')
 coverButtons.forEach((button,i)=>button.onclick=()=>{
   covers[i].visible=!covers[i].visible
   button.setAttribute('aria-pressed',String(!covers[i].visible))
@@ -1801,7 +1900,7 @@ function inspect(name){
   $('catalog').hidden=!catalog
   document.querySelector('main').inert=catalog
   document.body.dataset.view=catalog?'products':name?'model':'map'
-  const hash=name?'#'+document.body.dataset.view:''
+  const hash=name==='reader'?'#reader':name?'#'+document.body.dataset.view:''
   if(location.hash!==hash)history.replaceState(history.state,'',location.href.split('#')[0]+hash)
   for(const tab of document.querySelectorAll('.tabs button')){
     const selected=tab.id===document.body.dataset.view
@@ -1815,6 +1914,8 @@ function inspect(name){
   $('detail').hidden=!part;factory.visible=!part;product.visible=part==="body"
   robotShadows.forEach(m=>m.visible=!part||part==="body");scene.background=new T.Color(part?0xb2c1cf:0x909eae)
   document.querySelectorAll('[data-part]').forEach(b=>{const on=b.dataset.part===part;b.classList.toggle('on',on);b.setAttribute('aria-selected',String(on))})
+  $('floorPanel').hidden=part!=='reader'
+  floorView.visible=part==='reader'&&!$('tagEditor').hidden
   $('fovRow').hidden=part==='reader'
   field.visible=!!part&&part!=='reader'&&$('fov').getAttribute('aria-pressed')==='true'
   if(!part)return
@@ -1830,7 +1931,12 @@ function inspect(name){
     vision:[.64,.38,.23,.246,-.161,'TechNexion AR0234 · Gá kẹp có đệm, 2 vít M3 và 4 vít M4 trên nắp. USB-C phía sau. Kiểm tra mẫu thật trước khi gia công.'],
     reader:[.36,-1.44,.39,.095,0,'Mặt lens và đèn vòng Ø90 cách sàn 110 mm. Lỗ đáy loe từ Ø98 đến Ø106 mm để giảm che sáng.']
   }[part]
-  az=a;el=e;radius=r;focus.set(0,y,z);partInfo=info;$('info').textContent=tr(info)
+  az=a;el=e;radius=r;focus.set(0,y,z)
+  if(floorView.visible){
+    az=2.84;el=-.69;radius=.46;focus.set(0,.047,0)
+    updateFloor()
+  }
+  partInfo=info;$('info').textContent=tr(info)
 }
 $('model').onclick=()=>inspect('body');$('map').onclick=()=>inspect('')
 $('products').onclick=()=>inspect('products')
@@ -1927,7 +2033,7 @@ function frame(now){
 }
 try{restore(JSON.parse(localStorage.getItem(storage))||sample())}catch{restore(sample())}
 function openView(){
-  inspect(location.hash==='#products'?'products':location.hash==='#model'?'body':'')
+  inspect(location.hash==='#reader'?'reader':location.hash==='#products'?'products':location.hash==='#model'?'body':'')
   dirty=true
 }
 addEventListener('hashchange',openView)
