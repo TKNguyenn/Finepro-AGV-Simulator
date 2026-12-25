@@ -731,8 +731,11 @@ body[data-view="products"] main{visibility:hidden}
         <button aria-pressed="false"><span>Ẩn vỏ trước</span><span>Hiện vỏ trước</span></button>
         <button aria-pressed="false"><span>Ẩn vỏ sau</span><span>Hiện vỏ sau</span></button>
       </div>
+      <div class="covers" id="fovRow">
+        <button id="fov" aria-pressed="false"><span>FOV phía trước</span><span>Ẩn FOV phía trước</span></button>
+        <button id="floorToggle" aria-pressed="false" aria-controls="floorPanel"><span>FOV dưới gầm</span><span>Ẩn FOV dưới gầm</span></button>
+      </div>
       <div id="floorPanel" hidden>
-        <div class="covers"><button id="floorToggle" aria-pressed="true"><span>Hiện vùng nhìn camera</span><span>Ẩn vùng nhìn camera</span></button></div>
         <div id="tagEditor">
           <div class="floorReadout">
             <canvas width="364" height="272" id="floorImage"></canvas>
@@ -745,9 +748,6 @@ body[data-view="products"] main{visibility:hidden}
           <label><span>Lệch dọc</span><input type="range" id="tagY" min="-100" max="100" value="0"><output></output></label>
           <small>Cạnh tem gồm viền trắng. Khung nhìn ước tính, chưa hiệu chuẩn.</small>
         </div>
-      </div>
-      <div class="covers" id="fovRow">
-        <button id="fov" aria-pressed="false"><span>Hiện vùng nhìn camera</span><span>Ẩn vùng nhìn camera</span></button>
       </div>
       <div class="info-card"><p id="info"></p></div>
       <div class="hint-row"><svg class="ic" aria-hidden="true"><use href="#i-orbit"/></svg><span>Kéo để xoay · Cuộn để thu phóng</span></div>
@@ -885,8 +885,10 @@ body[data-view="products"] main{visibility:hidden}
   </div>
 </section>
 
-<script>const messages=new Map(`Hiện vùng nhìn camera~Show camera field of view~顯示相機視野
-Ẩn vùng nhìn camera~Hide camera field of view~隱藏相機視野
+<script>const messages=new Map(`FOV phía trước~Front camera FOV~前方相機視野
+Ẩn FOV phía trước~Hide front FOV~隱藏前方視野
+FOV dưới gầm~Floor camera FOV~底部相機視野
+Ẩn FOV dưới gầm~Hide floor FOV~隱藏底部視野
 TechNexion · Ngang 73,4° × dọc 50,1°. Rộng 2,98 m ở 2 m và 4,47 m ở 3 m. Mô phỏng đến 3 m, giới hạn bởi mặt sàn.~TechNexion · 73.4° horizontal × 50.1° vertical. Width is 2.98 m at 2 m and 4.47 m at 3 m. Preview extends to 3 m and stops at the floor.~TechNexion · 水平 73.4° × 垂直 50.1°。距離 2 m 時寬 2.98 m，距離 3 m 時寬 4.47 m。示意範圍至 3 m，底部以地面為界。
 FINEPRO · YS-AIS01 — Mô phỏng định vị AprilTag~FINEPRO · YS-AIS01 — AprilTag Navigation Simulator~FINEPRO · YS-AIS01 — AprilTag 導航模擬器
 Bộ nhận diện sản phẩm~Product Detection Kit~產品辨識套件
@@ -1786,7 +1788,7 @@ new ResizeObserver(size).observe(stage);size()
 function resetView(){zoom=1;focus.set(0,0,0)}
 $('camera').onchange=resetView
 function scale(k){zoom=Math.max(.72,Math.min(4,zoom*k))}
-$('plus').onclick=()=>scale(1.23);$('minus').onclick=()=>scale(1/1.23);$('fit').onclick=()=>part?inspect(part):resetView()
+$('plus').onclick=()=>scale(1.23);$('minus').onclick=()=>scale(1/1.23);$('fit').onclick=()=>part?inspect(part,field.visible||floorView.visible):resetView()
 // TechNexion S83 nominal FOV. Replace with calibrated intrinsics after installation.
 const field=new T.Group()
 field.position.set(0,.25,-.2)
@@ -1822,10 +1824,7 @@ robot.add(field)
     field.add(label)
   }
 }
-$('fov').onclick=()=>{
-  $('fov').setAttribute('aria-pressed',String(!field.visible))
-  inspect(part)
-}
+$('fov').onclick=()=>inspect(part==='reader'?'vision':part,!field.visible)
 // Nominal pinhole footprint in mm. Replace with calibrated intrinsics after installation.
 const floorView=new T.Group(), mmPerPixel=110*0.00345/4.4
 const halfW=1456*mmPerPixel/2,halfH=1088*mmPerPixel/2
@@ -1883,18 +1882,14 @@ $('tagReset').onclick=()=>{
   for(const input of tagInputs)input.value=input.defaultValue
   updateFloor()
 }
-$('floorToggle').onclick=()=>{
-  $('tagEditor').hidden=!$('tagEditor').hidden
-  $('floorToggle').setAttribute('aria-pressed',String(!$('tagEditor').hidden))
-  inspect(part)
-}
+$('floorToggle').onclick=()=>inspect('reader',!floorView.visible)
 const coverButtons=document.querySelectorAll('#detail > .covers:not(#fovRow) button')
 coverButtons.forEach((button,i)=>button.onclick=()=>{
   covers[i].visible=!covers[i].visible
   button.setAttribute('aria-pressed',String(!covers[i].visible))
 })
 let partInfo
-function inspect(name){
+function inspect(name,showFov=name==='reader'){
   if(run==='run'){run='paused';sync()}
   const catalog=name==='products'
   $('catalog').hidden=!catalog
@@ -1914,10 +1909,11 @@ function inspect(name){
   $('detail').hidden=!part;factory.visible=!part;product.visible=part==="body"
   robotShadows.forEach(m=>m.visible=!part||part==="body");scene.background=new T.Color(part?0xb2c1cf:0x909eae)
   document.querySelectorAll('[data-part]').forEach(b=>{const on=b.dataset.part===part;b.classList.toggle('on',on);b.setAttribute('aria-selected',String(on))})
-  $('floorPanel').hidden=part!=='reader'
-  floorView.visible=part==='reader'&&!$('tagEditor').hidden
-  $('fovRow').hidden=part==='reader'
-  field.visible=!!part&&part!=='reader'&&$('fov').getAttribute('aria-pressed')==='true'
+  floorView.visible=showFov&&part==='reader'
+  field.visible=showFov&&part!=='reader'
+  $('floorPanel').hidden=!floorView.visible
+  $('floorToggle').setAttribute('aria-pressed',String(floorView.visible))
+  $('fov').setAttribute('aria-pressed',String(field.visible))
   if(!part)return
   if(field.visible){
     product.visible=true
