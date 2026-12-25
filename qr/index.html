@@ -719,6 +719,9 @@ body[data-view="products"] main{visibility:hidden}
         <button aria-pressed="false"><span>Ẩn vỏ trước</span><span>Hiện vỏ trước</span></button>
         <button aria-pressed="false"><span>Ẩn vỏ sau</span><span>Hiện vỏ sau</span></button>
       </div>
+      <div class="covers" id="fovRow">
+        <button id="fov" aria-pressed="false"><span>Hiện vùng nhìn camera</span><span>Ẩn vùng nhìn camera</span></button>
+      </div>
       <div class="info-card"><p id="info"></p></div>
       <div class="hint-row"><svg class="ic" aria-hidden="true"><use href="#i-orbit"/></svg><span>Kéo để xoay · Cuộn để thu phóng</span></div>
       <p class="fineprint">Mô hình bố trí theo kích thước giả định. Chưa chốt thiết bị và lỗ lắp để gia công.</p>
@@ -855,7 +858,10 @@ body[data-view="products"] main{visibility:hidden}
   </div>
 </section>
 
-<script>const messages=new Map(`FINEPRO · YS-AIS01 — Mô phỏng định vị AprilTag~FINEPRO · YS-AIS01 — AprilTag Navigation Simulator~FINEPRO · YS-AIS01 — AprilTag 導航模擬器
+<script>const messages=new Map(`Hiện vùng nhìn camera~Show camera field of view~顯示相機視野
+Ẩn vùng nhìn camera~Hide camera field of view~隱藏相機視野
+TechNexion · Ngang 73,4° × dọc 50,1°. Rộng 2,98 m ở 2 m và 4,47 m ở 3 m. Mô phỏng đến 3 m, giới hạn bởi mặt sàn.~TechNexion · 73.4° horizontal × 50.1° vertical. Width is 2.98 m at 2 m and 4.47 m at 3 m. Preview extends to 3 m and stops at the floor.~TechNexion · 水平 73.4° × 垂直 50.1°。距離 2 m 時寬 2.98 m，距離 3 m 時寬 4.47 m。示意範圍至 3 m，底部以地面為界。
+FINEPRO · YS-AIS01 — Mô phỏng định vị AprilTag~FINEPRO · YS-AIS01 — AprilTag Navigation Simulator~FINEPRO · YS-AIS01 — AprilTag 導航模擬器
 Bộ nhận diện sản phẩm~Product Detection Kit~產品辨識套件
 Camera trước nhận diện sản phẩm ở khoảng cách dự kiến 2–3 m. Camera AprilTag dưới gầm hoạt động độc lập.~The front camera is intended to detect products at 2–3 m. The underbody AprilTag camera operates independently.~前方相機用於辨識距離約 2–3 公尺的產品，與底盤下方的 AprilTag 相機各自獨立運作。
 Camera màu · Global Shutter~Color · Global shutter~彩色 · 全域快門
@@ -1744,7 +1750,46 @@ function resetView(){zoom=1;focus.set(0,0,0)}
 $('camera').onchange=resetView
 function scale(k){zoom=Math.max(.72,Math.min(4,zoom*k))}
 $('plus').onclick=()=>scale(1.23);$('minus').onclick=()=>scale(1/1.23);$('fit').onclick=()=>part?inspect(part):resetView()
-const coverButtons=document.querySelectorAll('.covers button')
+// TechNexion S83 nominal FOV. Replace with calibrated intrinsics after installation.
+const field=new T.Group()
+field.position.set(0,.25,-.2)
+field.visible=false
+robot.add(field)
+{
+  const sx=Math.tan(73.4*Math.PI/360),sy=Math.tan(50.1*Math.PI/360)
+  const floor=field.position.y-.002,hit=floor/sy
+  const ring=d=>[-1,1,1,-1].map((sign,i)=>V(sign*d*sx,i<2?d*sy:-Math.min(floor,d*sy),-d))
+  const [a,b,c,d]=ring(3),[, ,e,f]=ring(hit),o=V()
+  const skin=new T.BufferGeometry().setFromPoints([o,a,b,c,d,e,f])
+  skin.setIndex([0,1,2, 0,2,5, 2,3,5, 0,6,1, 1,6,4, 0,5,6, 5,3,4, 4,6,5, 1,2,3, 1,3,4])
+  const tint=flat(0x009bd6,.13)
+  tint.side=T.DoubleSide
+  mesh(field,skin,tint)
+  const line=(pts,color)=>field.add(new T.Line(new T.BufferGeometry().setFromPoints(pts),new T.LineBasicMaterial({color,toneMapped:false})))
+  for(const pts of [[a,o,b],[d,f,o,e,c],[e,f]])line(pts,0x086688)
+  for(const distance of [2,3]){
+    const corners=ring(distance)
+    line([...corners,corners[0]],distance===2?0xab5800:0x005579)
+    const tag=document.createElement('canvas')
+    tag.width=192;tag.height=96
+    const ctx=tag.getContext('2d')
+    ctx.fillStyle=distance===2?'#914900':'#004666'
+    ctx.beginPath();ctx.roundRect(0,0,192,96,24);ctx.fill()
+    ctx.fillStyle='white';ctx.font='bold 58px Arial';ctx.textAlign='center';ctx.fillText(distance+' m',96,68)
+    const map=new T.CanvasTexture(tag)
+    map.colorSpace=T.SRGBColorSpace
+    const label=new T.Sprite(new T.SpriteMaterial({map,toneMapped:false,depthWrite:false}))
+    label.renderOrder=2
+    label.position.set(0,distance*sy+.12,-distance)
+    label.scale.set(.32,.16,1)
+    field.add(label)
+  }
+}
+$('fov').onclick=()=>{
+  $('fov').setAttribute('aria-pressed',String(!field.visible))
+  inspect(part)
+}
+const coverButtons=document.querySelectorAll('.covers:not(#fovRow) button')
 coverButtons.forEach((button,i)=>button.onclick=()=>{
   covers[i].visible=!covers[i].visible
   button.setAttribute('aria-pressed',String(!covers[i].visible))
@@ -1770,7 +1815,16 @@ function inspect(name){
   $('detail').hidden=!part;factory.visible=!part;product.visible=part==="body"
   robotShadows.forEach(m=>m.visible=!part||part==="body");scene.background=new T.Color(part?0xb2c1cf:0x909eae)
   document.querySelectorAll('[data-part]').forEach(b=>{const on=b.dataset.part===part;b.classList.toggle('on',on);b.setAttribute('aria-selected',String(on))})
+  $('fovRow').hidden=part==='reader'
+  field.visible=!!part&&part!=='reader'&&$('fov').getAttribute('aria-pressed')==='true'
   if(!part)return
+  if(field.visible){
+    product.visible=true
+    az=1.56;el=.34;radius=7.1;focus.set(0,.52,-1.83)
+    partInfo='TechNexion · Ngang 73,4° × dọc 50,1°. Rộng 2,98 m ở 2 m và 4,47 m ở 3 m. Mô phỏng đến 3 m, giới hạn bởi mặt sàn.'
+    $('info').textContent=tr(partInfo)
+    return
+  }
   const [a,e,r,y,z,info]={
     body:[.77,.47,1.14,.145,0,'YS-AIS01 · 520 × 320 mm. Ẩn từng nắp để xem pin, khay điện tử và cụm AprilTag.'],
     vision:[.64,.38,.23,.246,-.161,'TechNexion AR0234 · Gá kẹp có đệm, 2 vít M3 và 4 vít M4 trên nắp. USB-C phía sau. Kiểm tra mẫu thật trước khi gia công.'],
@@ -1856,7 +1910,7 @@ function frame(now){
   halo.position.set(x,.021,z);arrow.position.set(x+.405*Math.sin(yaw),.03,z-.405*Math.cos(yaw));arrow.rotation.z=-yaw
   let target=focus
   if(part){
-    const d=radius/zoom/Math.min(1,w/h)
+    const d=radius/zoom/Math.min(1,w/h/(field.visible?1.18:1))
     camera.position.copy(target).addScaledVector(V(Math.sin(az)*Math.cos(el),Math.sin(el),-Math.cos(az)*Math.cos(el)),d)
   }else if($('camera').value==='follow'){
     target=V(x,.08,z);camera.position.copy(target).addScaledVector(V(-1.05*Math.sin(yaw),.98,1.05*Math.cos(yaw)),1/zoom)
